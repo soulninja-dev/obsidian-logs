@@ -1,11 +1,11 @@
 {
-	"id": "sample-plugin",
-	"name": "Sample Plugin",
+	"id": "logstream",
+	"name": "Log Stream",
 	"version": "1.0.0",
 	"minAppVersion": "0.15.0",
-	"description": "Demonstrates some of the capabilities of the Obsidian API.",
-	"author": "Obsidian",
-	"authorUrl": "https://obsidian.md",
-	"fundingUrl": "https://obsidian.md/pricing",
+	"description": "a stream-style logger for obsidian — capture, search, and append notes like tweets, right inside your vault.",
+	"author": "soulninja-dev",
+	"authorUrl": "https://x.com/_soulninja",
+	"fundingUrl": "https://x.com/_soulninja",
 	"isDesktopOnly": false
 }
