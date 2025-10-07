@@ -10,7 +10,11 @@
       "Bash(npx tsc:*)",
       "Bash(mkdir:*)",
       "mcp__ide__getDiagnostics",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(/usr/bin/npm run build)",
+      "Bash(/Users/soul/.nvm/versions/node/v22.17.0/bin/node --version)",
+      "Bash(/Users/soul/.nvm/versions/node/v22.17.0/bin/npm --version)",
+      "Bash(/Users/soul/.nvm/versions/node/v22.17.0/bin/npm run build)"
     ],
     "deny": [],
     "ask": []
