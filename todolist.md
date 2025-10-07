@@ -74,32 +74,32 @@
 
 ## Phase 7: Inline Widget (Reading View)
 
-- [ ] Create `ui/InlineLogWidget.ts` file
-- [ ] Extend MarkdownRenderChild
-- [ ] Implement constructor
-- [ ] Implement `onload()` method
-- [ ] Implement `loadLogs()` method
-- [ ] Implement `applyFilters()` method
-- [ ] Implement `render()` method
-- [ ] Implement `renderQuickAdd()` method
-- [ ] Implement `renderControls()` method (search + sort)
-- [ ] Implement `renderEntries()` method
-- [ ] Implement `formatTimestamp()` method
-- [ ] Implement `refresh()` method
-- [ ] Wire up DOM event listeners (registerDomEvent)
-- [ ] Wire up vault event listeners (registerEvent)
+- [x] Create `ui/InlineLogWidget.ts` file
+- [x] Extend MarkdownRenderChild
+- [x] Implement constructor
+- [x] Implement `onload()` method
+- [x] Implement `loadLogs()` method
+- [x] Implement `applyFilters()` method
+- [x] Implement `render()` method
+- [x] Implement `renderQuickAdd()` method
+- [x] Implement `renderControls()` method (search + sort)
+- [x] Implement `renderEntries()` method
+- [x] Implement `formatTimestamp()` method
+- [x] Implement `refresh()` method
+- [x] Wire up DOM event listeners (registerDomEvent)
+- [x] Wire up vault event listeners (registerEvent)
 
 ## Phase 8: Reading View Processor
 
-- [ ] Create `processors/ReadingViewProcessor.ts` file
-- [ ] Implement `register()` method
-- [ ] Register markdown code block processor for ```logs
-- [ ] Register markdown post processor for `<logs>` tags
-- [ ] Implement `processLogsBlock()` callback
-- [ ] Create and mount InlineLogWidget
-- [ ] Test both syntaxes (code blocks and HTML tags)
-- [ ] Wire up in main.ts
-- [ ] Test in various notes
+- [x] Create `processors/ReadingViewProcessor.ts` file
+- [x] Implement `register()` method
+- [x] Register markdown code block processor for ```logs
+- [x] Register markdown post processor for `<logs>` tags
+- [x] Implement `processLogsBlock()` callback
+- [x] Create and mount InlineLogWidget
+- [x] Test both syntaxes (code blocks and HTML tags)
+- [x] Wire up in main.ts
+- [x] Test in various notes
 
 ## Phase 9: CSS Styling
 
