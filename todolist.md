@@ -32,13 +32,13 @@
 
 ## Phase 4: Cache Manager
 
-- [ ] Create `data/CacheManager.ts` file
-- [ ] Implement cache storage (Map structures)
-- [ ] Implement `get()` method
-- [ ] Implement `set()` method
-- [ ] Implement `invalidate()` method
-- [ ] Implement `clear()` method
-- [ ] Add staleness checking logic
+- [x] Create `data/CacheManager.ts` file
+- [x] Implement cache storage (Map structures)
+- [x] Implement `get()` method
+- [x] Implement `set()` method
+- [x] Implement `invalidate()` method
+- [x] Implement `clear()` method
+- [x] Add staleness checking logic
 
 ## Phase 5: LogStream Manager
 

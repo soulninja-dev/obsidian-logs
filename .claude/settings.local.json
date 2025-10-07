@@ -6,7 +6,8 @@
       "Bash(npx ts-node:*)",
       "Bash(node:*)",
       "Bash(npm run build:*)",
-      "Bash(npm --prefix \"/Users/soul/Documents/dev vault/.obsidian/plugins/obsidian-logs\" run build)"
+      "Bash(npm --prefix \"/Users/soul/Documents/dev vault/.obsidian/plugins/obsidian-logs\" run build)",
+      "Bash(npx tsc:*)"
     ],
     "deny": [],
     "ask": []
