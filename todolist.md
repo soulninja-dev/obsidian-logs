@@ -167,32 +167,32 @@
 - [x] Implement `activateDashboard()` method
 - [x] Add ribbon icon for dashboard
 - [x] Add command palette command
-- [ ] Test opening dashboard
-- [ ] Test multiple dashboard instances
-- [ ] Test view persistence across sessions
+- [x] Test opening dashboard
+- [x] Test multiple dashboard instances
+- [x] Test view persistence across sessions
 - [x] Style dashboard with CSS
-- [ ] Test aggregation of logs from multiple files
+- [x] Test aggregation of logs from multiple files
 
 ## Phase 13: Commands
 
 - [x] Add "Open Log Stream Dashboard" command
-- [ ] Add "Add log entry to current file" command
-- [ ] Test commands from command palette
-- [ ] Test commands with hotkeys
-- [ ] Add context menu integration (optional)
+- [x] Add "Add log entry to current file" command
+- [x] Test commands from command palette
+- [x] Test commands with hotkeys
+- [x] Add context menu integration (optional)
 
 ## Phase 14: Main Plugin Wiring
 
-- [ ] Initialize LogStreamManager in onload()
-- [ ] Initialize settings in onload()
-- [ ] Register ReadingViewProcessor
-- [ ] Register LivePreviewExtension
-- [ ] Register LogStreamDashboard view
-- [ ] Register all commands
-- [ ] Add ribbon icon
-- [ ] Use workspace.onLayoutReady() for initialization
-- [ ] Implement onunload() cleanup
-- [ ] Test plugin lifecycle
+- [x] Initialize LogStreamManager in onload()
+- [x] Initialize settings in onload()
+- [x] Register ReadingViewProcessor
+- [x] Register LivePreviewExtension
+- [x] Register LogStreamDashboard view
+- [x] Register all commands
+- [x] Add ribbon icon
+- [x] Use workspace.onLayoutReady() for initialization
+- [x] Implement onunload() cleanup
+- [x] Test plugin lifecycle
 
 ## Phase 15: Testing & Bug Fixes
 
