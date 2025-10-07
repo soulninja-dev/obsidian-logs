@@ -103,23 +103,23 @@
 
 ## Phase 9: CSS Styling
 
-- [ ] Create `styles.css` file
-- [ ] Style `.logstream-container`
-- [ ] Style `.logstream-header`
-- [ ] Style `.logstream-quick-add` and `.logstream-quick-input`
-- [ ] Style `.logstream-quick-btn`
-- [ ] Style `.logstream-controls`
-- [ ] Style `.logstream-search`
-- [ ] Style `.logstream-sort-btn`
-- [ ] Style `.logstream-entries`
-- [ ] Style `.logstream-entry`
-- [ ] Style `.logstream-timestamp`
-- [ ] Style `.logstream-message`
-- [ ] Style `.logstream-separator`
-- [ ] Style `.logstream-empty`
-- [ ] Test in light theme
-- [ ] Test in dark theme
-- [ ] Ensure responsive design
+- [x] Create `styles.css` file
+- [x] Style `.logstream-container`
+- [x] Style `.logstream-header`
+- [x] Style `.logstream-quick-add` and `.logstream-quick-input`
+- [x] Style `.logstream-quick-btn`
+- [x] Style `.logstream-controls`
+- [x] Style `.logstream-search`
+- [x] Style `.logstream-sort-btn`
+- [x] Style `.logstream-entries`
+- [x] Style `.logstream-entry`
+- [x] Style `.logstream-timestamp`
+- [x] Style `.logstream-message`
+- [x] Style `.logstream-separator`
+- [x] Style `.logstream-empty`
+- [x] Test in light theme
+- [x] Test in dark theme
+- [x] Ensure responsive design
 
 ## Phase 10: Live Preview Extension
 

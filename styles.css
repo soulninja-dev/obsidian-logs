@@ -1,8 +1,485 @@
-/*
+/**
+ * LogStream Plugin - Styles
+ *
+ * This stylesheet provides comprehensive styling for the LogStream plugin,
+ * including both inline widgets (embedded in notes) and the dashboard view.
+ *
+ * Design principles:
+ * - Uses Obsidian CSS variables for seamless theme integration
+ * - Follows Obsidian's native design language
+ * - Responsive and accessible
+ * - Works in both light and dark themes
+ * - Minimal and clean aesthetic
+ */
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+/* ========================================================================
+   INLINE LOG WIDGET - Main Container
+   ======================================================================== */
 
-If your plugin does not need CSS, delete this file.
+.logstream-container {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+	background-color: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	margin: 12px 0;
+	font-size: var(--font-ui-small);
+}
 
-*/
+/* ========================================================================
+   INLINE LOG WIDGET - Header Section
+   ======================================================================== */
+
+.logstream-header {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* ========================================================================
+   INLINE LOG WIDGET - Quick Add Input
+   ======================================================================== */
+
+.logstream-quick-add {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.logstream-quick-input {
+	flex: 1;
+	padding: 6px 12px;
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	color: var(--text-normal);
+	font-size: var(--font-ui-small);
+	transition: border-color 0.15s ease;
+}
+
+.logstream-quick-input:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+}
+
+.logstream-quick-input::placeholder {
+	color: var(--text-muted);
+}
+
+.logstream-quick-btn {
+	padding: 6px 16px;
+	background-color: var(--interactive-accent);
+	border: none;
+	border-radius: 4px;
+	color: var(--text-on-accent);
+	font-size: var(--font-ui-small);
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 0.15s ease;
+	white-space: nowrap;
+}
+
+.logstream-quick-btn:hover {
+	background-color: var(--interactive-accent-hover);
+}
+
+.logstream-quick-btn:active {
+	transform: translateY(1px);
+}
+
+/* ========================================================================
+   INLINE LOG WIDGET - Controls (Search and Sort)
+   ======================================================================== */
+
+.logstream-controls {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.logstream-search {
+	flex: 1;
+	padding: 5px 10px;
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	color: var(--text-normal);
+	font-size: var(--font-ui-smaller);
+	transition: border-color 0.15s ease;
+}
+
+.logstream-search:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+}
+
+.logstream-search::placeholder {
+	color: var(--text-faint);
+}
+
+.logstream-sort-btn {
+	padding: 5px 12px;
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	cursor: pointer;
+	transition: all 0.15s ease;
+	white-space: nowrap;
+}
+
+.logstream-sort-btn:hover {
+	background-color: var(--background-modifier-hover);
+	border-color: var(--background-modifier-border-hover);
+	color: var(--text-normal);
+}
+
+.logstream-sort-btn:active {
+	background-color: var(--background-modifier-active);
+}
+
+/* ========================================================================
+   INLINE LOG WIDGET - Entries Container
+   ======================================================================== */
+
+.logstream-entries {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	max-height: 500px;
+	overflow-y: auto;
+	padding: 4px 0;
+}
+
+/* Custom scrollbar styling */
+.logstream-entries::-webkit-scrollbar {
+	width: 8px;
+}
+
+.logstream-entries::-webkit-scrollbar-track {
+	background: var(--background-secondary);
+	border-radius: 4px;
+}
+
+.logstream-entries::-webkit-scrollbar-thumb {
+	background: var(--background-modifier-border);
+	border-radius: 4px;
+}
+
+.logstream-entries::-webkit-scrollbar-thumb:hover {
+	background: var(--background-modifier-border-hover);
+}
+
+/* ========================================================================
+   INLINE LOG WIDGET - Individual Entry
+   ======================================================================== */
+
+.logstream-entry {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px 0;
+}
+
+.logstream-timestamp {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	font-weight: 500;
+	letter-spacing: 0.02em;
+}
+
+.logstream-message {
+	color: var(--text-normal);
+	line-height: 1.5;
+	word-wrap: break-word;
+	white-space: pre-wrap;
+}
+
+.logstream-separator {
+	border: none;
+	border-top: 1px solid var(--background-modifier-border);
+	margin: 0;
+	opacity: 0.5;
+}
+
+/* ========================================================================
+   INLINE LOG WIDGET - Empty State
+   ======================================================================== */
+
+.logstream-empty {
+	padding: 24px;
+	text-align: center;
+	color: var(--text-muted);
+	font-style: italic;
+	margin: 0;
+}
+
+/* ========================================================================
+   DASHBOARD VIEW - Main Container
+   ======================================================================== */
+
+.logstream-dashboard {
+	padding: 16px;
+	height: 100%;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* ========================================================================
+   DASHBOARD VIEW - Header
+   ======================================================================== */
+
+.logstream-dashboard-header {
+	padding-bottom: 12px;
+	border-bottom: 2px solid var(--background-modifier-border);
+}
+
+.logstream-dashboard-header h4 {
+	margin: 0;
+	font-size: var(--font-ui-medium);
+	color: var(--text-normal);
+	font-weight: 600;
+}
+
+/* ========================================================================
+   DASHBOARD VIEW - Controls
+   ======================================================================== */
+
+.logstream-dashboard-controls {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	align-items: center;
+	padding: 8px 0;
+}
+
+.logstream-dashboard-controls .logstream-search {
+	min-width: 200px;
+}
+
+.logstream-group-select {
+	padding: 6px 12px;
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	color: var(--text-normal);
+	font-size: var(--font-ui-small);
+	cursor: pointer;
+	transition: border-color 0.15s ease;
+}
+
+.logstream-group-select:hover {
+	border-color: var(--background-modifier-border-hover);
+}
+
+.logstream-group-select:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+}
+
+/* ========================================================================
+   DASHBOARD VIEW - Stats
+   ======================================================================== */
+
+.logstream-stats {
+	padding: 8px 12px;
+	background-color: var(--background-secondary);
+	border-radius: 4px;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.logstream-stats span {
+	font-weight: 500;
+}
+
+/* ========================================================================
+   DASHBOARD VIEW - Entries Container
+   ======================================================================== */
+
+.logstream-dashboard-entries {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	flex: 1;
+	overflow-y: auto;
+}
+
+/* ========================================================================
+   DASHBOARD VIEW - Group (File Grouping)
+   ======================================================================== */
+
+.logstream-group {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 12px;
+	background-color: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+}
+
+.logstream-group-header {
+	margin: 0 0 8px 0;
+	padding: 8px;
+	font-size: var(--font-ui-small);
+	font-weight: 600;
+	color: var(--text-accent);
+	background-color: var(--background-primary);
+	border-radius: 4px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.logstream-group-header:hover {
+	background-color: var(--background-modifier-hover);
+	color: var(--text-accent-hover);
+}
+
+.logstream-group-header:active {
+	transform: translateX(2px);
+}
+
+/* Dashboard entries inside groups */
+.logstream-group .logstream-entry {
+	padding: 10px;
+	background-color: var(--background-primary);
+	border-radius: 4px;
+	transition: background-color 0.15s ease;
+}
+
+.logstream-group .logstream-entry:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+/* ========================================================================
+   RESPONSIVE DESIGN - Mobile & Small Screens
+   ======================================================================== */
+
+@media (max-width: 768px) {
+	.logstream-container {
+		padding: 12px;
+		gap: 10px;
+	}
+
+	.logstream-header {
+		gap: 6px;
+	}
+
+	.logstream-quick-add {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.logstream-quick-btn {
+		width: 100%;
+	}
+
+	.logstream-controls {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.logstream-sort-btn {
+		width: 100%;
+	}
+
+	.logstream-entries {
+		max-height: 300px;
+	}
+
+	.logstream-dashboard {
+		padding: 12px;
+		gap: 12px;
+	}
+
+	.logstream-dashboard-controls {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.logstream-group-select {
+		width: 100%;
+	}
+}
+
+/* ========================================================================
+   ACCESSIBILITY IMPROVEMENTS
+   ======================================================================== */
+
+/* Focus visible for keyboard navigation */
+.logstream-quick-input:focus-visible,
+.logstream-search:focus-visible,
+.logstream-sort-btn:focus-visible,
+.logstream-quick-btn:focus-visible,
+.logstream-group-select:focus-visible {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 2px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+	.logstream-quick-input,
+	.logstream-search,
+	.logstream-sort-btn,
+	.logstream-quick-btn,
+	.logstream-group-header {
+		transition: none;
+	}
+}
+
+/* ========================================================================
+   PRINT STYLES - Clean Print Output
+   ======================================================================== */
+
+@media print {
+	.logstream-container {
+		border: 1px solid #ddd;
+		page-break-inside: avoid;
+	}
+
+	.logstream-quick-add,
+	.logstream-controls {
+		display: none;
+	}
+
+	.logstream-entries {
+		max-height: none;
+		overflow: visible;
+	}
+
+	.logstream-separator {
+		border-top: 1px solid #ccc;
+	}
+}
+
+/* ========================================================================
+   LIVE PREVIEW SPECIFIC STYLES
+   ======================================================================== */
+
+.logstream-widget-live-preview {
+	/* Placeholder for CodeMirror 6 widget styling if needed */
+	/* These styles will be used when the Live Preview extension is implemented */
+}
+
+/* ========================================================================
+   UTILITY CLASSES
+   ======================================================================== */
+
+.logstream-hidden {
+	display: none;
+}
+
+.logstream-disabled {
+	opacity: 0.5;
+	pointer-events: none;
+	cursor: not-allowed;
+}
