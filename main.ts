@@ -3,6 +3,7 @@ import { LogStreamSettings, DEFAULT_SETTINGS } from "./models/Settings";
 import { LogStreamSettingsTab } from "./settings/SettingsTab";
 import { LogStreamManager } from "./managers/LogStreamManager";
 import { ReadingViewProcessor } from "./processors/ReadingViewProcessor";
+import { createLivePreviewExtension } from "./processors/LivePreviewExtension";
 
 export default class LogStreamPlugin extends Plugin {
 	settings: LogStreamSettings;
@@ -19,6 +20,9 @@ export default class LogStreamPlugin extends Plugin {
 		// Register the Reading View processor for ```logs blocks and <logs> tags
 		const readingViewProcessor = new ReadingViewProcessor(this);
 		readingViewProcessor.register();
+
+		// Register the Live Preview extension for ```logs blocks in editor
+		this.registerEditorExtension(createLivePreviewExtension(this));
 
 		// This adds a settings tab so the user can configure various aspects of the plugin
 		this.addSettingTab(new LogStreamSettingsTab(this.app, this));
