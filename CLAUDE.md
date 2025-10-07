@@ -1,4 +1,8 @@
-# Obsidian community plugin
+# LogStream
+
+## Meta
+- look at arch-impl-plan.md for context on the task at hand, and obsidian-developer-docs/ for TS references and package documentation wherever needed.
+- always use subagents to do the tasks and dont pollute main thread with unnecessary context ( UNLESS it's just a couple of tool calls and doesnt matter )
 
 ## Project overview
 
@@ -249,3 +253,4 @@ this.registerInterval(window.setInterval(() => { /* ... */ }, 1000));
 - Developer policies: https://docs.obsidian.md/Developer+policies
 - Plugin guidelines: https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines
 - Style guide: https://help.obsidian.md/style-guide
+- 
