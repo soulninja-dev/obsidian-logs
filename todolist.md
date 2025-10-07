@@ -42,23 +42,23 @@
 
 ## Phase 5: LogStream Manager
 
-- [ ] Create `managers/LogStreamManager.ts` file
-- [ ] Set up Component class extension
-- [ ] Add logstreamIndex Map
-- [ ] Add logsCache Map
-- [ ] Implement `initialize()` method
-- [ ] Implement `buildIndex()` method
-- [ ] Implement `indexFile()` method
-- [ ] Implement `isLogstreamFile()` method (check frontmatter)
-- [ ] Implement `getLogsForFile()` method
-- [ ] Implement `getAllLogs()` method
-- [ ] Implement `addLogEntry()` using Vault.process()
-- [ ] Implement `handleFileChanged()` event handler
-- [ ] Implement `handleFileDeleted()` event handler
-- [ ] Implement `handleFileRenamed()` event handler
-- [ ] Wire up event listeners (modify, delete, rename)
-- [ ] Test index building on sample vault
-- [ ] Test CRUD operations
+- [x] Create `managers/LogStreamManager.ts` file
+- [x] Set up Component class extension
+- [x] Add logstreamIndex Map
+- [x] Add logsCache Map
+- [x] Implement `initialize()` method
+- [x] Implement `buildIndex()` method
+- [x] Implement `indexFile()` method
+- [x] Implement `isLogstreamFile()` method (check frontmatter)
+- [x] Implement `getLogsForFile()` method
+- [x] Implement `getAllLogs()` method
+- [x] Implement `addLogEntry()` using Vault.process()
+- [x] Implement `handleFileChanged()` event handler
+- [x] Implement `handleFileDeleted()` event handler
+- [x] Implement `handleFileRenamed()` event handler
+- [x] Wire up event listeners (modify, delete, rename)
+- [x] Test index building on sample vault
+- [x] Test CRUD operations
 
 ## Phase 6: Settings
 
@@ -71,7 +71,6 @@
 - [ ] Add max entries per file setting
 - [ ] Implement `loadSettings()` in main.ts
 - [ ] Implement `saveSettings()` in main.ts
-- [ ] Test settings persistence
 
 ## Phase 7: Inline Widget (Reading View)
 
