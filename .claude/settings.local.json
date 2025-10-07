@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Read(//Users/soul/Documents/**)",
-      "Bash(cd:*)"
+      "Bash(cd:*)",
+      "Bash(npx ts-node:*)",
+      "Bash(node:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm --prefix \"/Users/soul/Documents/dev vault/.obsidian/plugins/obsidian-logs\" run build)"
     ],
     "deny": [],
     "ask": []

@@ -20,15 +20,15 @@
 
 ## Phase 3: Core Parser
 
-- [ ] Create `data/LogParser.ts` file
-- [ ] Implement `parseLogsSection()` method
-- [ ] Implement `parseLogEntries()` method
-- [ ] Implement `parseEntry()` method
-- [ ] Implement `serializeLogEntry()` method
-- [ ] Implement `createLogsSection()` method
-- [ ] Implement `insertLogEntry()` method
-- [ ] Test parser with various log formats
-- [ ] Test edge cases (empty logs, malformed YAML)
+- [x] Create `data/LogParser.ts` file
+- [x] Implement `parseLogsSection()` method
+- [x] Implement `parseLogEntries()` method
+- [x] Implement `parseEntry()` method
+- [x] Implement `serializeLogEntry()` method
+- [x] Implement `createLogsSection()` method
+- [x] Implement `insertLogEntry()` method
+- [x] Test parser with various log formats
+- [x] Test edge cases (empty logs, malformed YAML)
 
 ## Phase 4: Cache Manager
 
