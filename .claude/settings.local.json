@@ -8,7 +8,8 @@
       "Bash(npm run build:*)",
       "Bash(npm --prefix \"/Users/soul/Documents/dev vault/.obsidian/plugins/obsidian-logs\" run build)",
       "Bash(npx tsc:*)",
-      "Bash(mkdir:*)"
+      "Bash(mkdir:*)",
+      "mcp__ide__getDiagnostics"
     ],
     "deny": [],
     "ask": []

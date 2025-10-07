@@ -62,15 +62,15 @@
 
 ## Phase 6: Settings
 
-- [ ] Create `settings/SettingsTab.ts` file
-- [ ] Implement settings UI
-- [ ] Add date format setting
-- [ ] Add default sort order setting
-- [ ] Add quick-add placeholder setting
-- [ ] Add dashboard position setting
-- [ ] Add max entries per file setting
-- [ ] Implement `loadSettings()` in main.ts
-- [ ] Implement `saveSettings()` in main.ts
+- [x] Create `settings/SettingsTab.ts` file
+- [x] Implement settings UI
+- [x] Add date format setting
+- [x] Add default sort order setting
+- [x] Add quick-add placeholder setting
+- [x] Add dashboard position setting
+- [x] Add max entries per file setting
+- [x] Implement `loadSettings()` in main.ts
+- [x] Implement `saveSettings()` in main.ts
 
 ## Phase 7: Inline Widget (Reading View)
 
@@ -88,7 +88,6 @@
 - [ ] Implement `refresh()` method
 - [ ] Wire up DOM event listeners (registerDomEvent)
 - [ ] Wire up vault event listeners (registerEvent)
-- [ ] Test rendering in Reading View
 
 ## Phase 8: Reading View Processor
 
