@@ -9,4 +9,3 @@ export type { LogEntry } from './LogEntry';
 export type { LogFilter } from './LogFilter';
 export type { LogStreamSettings } from './Settings';
 export { DEFAULT_SETTINGS } from './Settings';
-export type { LogstreamMetadata } from './LogstreamMetadata';

@@ -1,38 +1,33 @@
 import { Plugin } from "obsidian";
 import { LogStreamSettings, DEFAULT_SETTINGS } from "./models/Settings";
 import { LogStreamSettingsTab } from "./settings/SettingsTab";
-import { LogStreamManager } from "./managers/LogStreamManager";
+import { LogService } from "./data/LogService";
 import { ReadingViewProcessor } from "./processors/ReadingViewProcessor";
 import { createLivePreviewExtension } from "./processors/LivePreviewExtension";
 import { executeAddLogEntry } from "./commands/AddLogEntryCommand";
 
 export default class LogStreamPlugin extends Plugin {
 	settings: LogStreamSettings;
-	logManager: LogStreamManager;
+	logService: LogService;
 
 	async onload() {
 		await this.loadSettings();
 
-		// Defer heavy initialization until workspace is ready
-		this.app.workspace.onLayoutReady(async () => {
-			// Initialize the LogStreamManager
-			this.logManager = new LogStreamManager(this.app);
-			this.addChild(this.logManager);
-			await this.logManager.initialize();
+		// Initialize the LogService
+		this.logService = new LogService(this.app);
 
-			// Register the Reading View processor for ```logs blocks and <logs> tags
-			const readingViewProcessor = new ReadingViewProcessor(this);
-			readingViewProcessor.register();
+		// Register the Reading View processor for ```logs blocks
+		const readingViewProcessor = new ReadingViewProcessor(this);
+		readingViewProcessor.register();
 
-			// Register the Live Preview extension for ```logs blocks in editor
-			this.registerEditorExtension(createLivePreviewExtension(this));
+		// Register the Live Preview extension for ```logs blocks in editor
+		this.registerEditorExtension(createLivePreviewExtension(this));
 
-			// Add command to add log entry to current file
-			this.addCommand({
-				id: 'add-log-entry',
-				name: 'Add log entry to current file',
-				callback: () => executeAddLogEntry(this)
-			});
+		// Add command to add log entry to current file
+		this.addCommand({
+			id: 'add-log-entry',
+			name: 'Add log entry to current file',
+			callback: () => executeAddLogEntry(this)
 		});
 
 		// This adds a settings tab so the user can configure various aspects of the plugin
@@ -40,8 +35,7 @@ export default class LogStreamPlugin extends Plugin {
 	}
 
 	onunload() {
-		// LogStreamManager cleanup is handled automatically via this.addChild()
-		// No additional cleanup needed at this time
+		this.logService.clear();
 	}
 
 	async loadSettings() {

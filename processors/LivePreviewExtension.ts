@@ -147,7 +147,7 @@ class LogStreamWidget extends WidgetType {
 				message
 			};
 
-			await this.plugin.logManager.addLogEntry(this.file, entry);
+			await this.plugin.logService.addLogEntry(this.file, entry);
 			input.value = '';
 
 			// Refresh the entries container
@@ -175,7 +175,7 @@ class LogStreamWidget extends WidgetType {
 	): Promise<void> {
 		try {
 			// Get logs from manager
-			let logs = await this.plugin.logManager.getLogsForFile(this.file);
+			let logs = await this.plugin.logService.getLogsForFile(this.file);
 
 			// Apply search filter
 			if (searchQuery) {

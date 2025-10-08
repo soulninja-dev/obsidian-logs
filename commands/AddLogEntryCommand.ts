@@ -23,7 +23,7 @@ export async function executeAddLogEntry(plugin: LogStreamPlugin) {
 				message
 			};
 
-			await plugin.logManager.addLogEntry(activeFile, entry);
+			await plugin.logService.addLogEntry(activeFile, entry);
 			new Notice('Log entry added successfully');
 		} catch (error) {
 			console.error('Failed to add log entry:', error);

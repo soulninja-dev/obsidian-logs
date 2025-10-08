@@ -176,7 +176,7 @@ export class LogParser {
 		let newLogsContent: string;
 		if (logsContent.trim() === '') {
 			// Empty logs section - just add the entry
-			newLogsContent = serialized;
+			newLogsContent = '\n' + serialized;
 		} else if (position === 'end') {
 			// Append to end with blank line separator
 			newLogsContent = logsContent + '\n\n' + serialized;

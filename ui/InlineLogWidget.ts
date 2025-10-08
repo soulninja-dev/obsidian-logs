@@ -1,6 +1,6 @@
 import { MarkdownRenderChild, TFile } from 'obsidian';
 import { LogEntry, LogStreamSettings } from '../models';
-import { LogStreamManager } from '../managers/LogStreamManager';
+import { LogService } from '../data/LogService';
 
 /**
  * InlineLogWidget - Renders log stream UI within notes
@@ -24,7 +24,7 @@ import { LogStreamManager } from '../managers/LogStreamManager';
  */
 export class InlineLogWidget extends MarkdownRenderChild {
 	private file: TFile;
-	private manager: LogStreamManager;
+	private service: LogService;
 	private settings: LogStreamSettings;
 
 	/**
@@ -52,18 +52,18 @@ export class InlineLogWidget extends MarkdownRenderChild {
 	 *
 	 * @param containerEl - The DOM element to render into
 	 * @param file - The file containing this log widget
-	 * @param manager - The LogStreamManager instance
+	 * @param service - The LogService instance
 	 * @param settings - Plugin settings
 	 */
 	constructor(
 		containerEl: HTMLElement,
 		file: TFile,
-		manager: LogStreamManager,
+		service: LogService,
 		settings: LogStreamSettings
 	) {
 		super(containerEl);
 		this.file = file;
-		this.manager = manager;
+		this.service = service;
 		this.settings = settings;
 		this.sortOrder = settings.defaultSortOrder;
 	}
@@ -81,7 +81,7 @@ export class InlineLogWidget extends MarkdownRenderChild {
 
 		// Listen for file modifications to refresh the widget
 		// Access app through the manager since MarkdownRenderChild doesn't expose it directly
-		const vaultModifyRef = this.manager['app'].vault.on('modify', (file: TFile) => {
+		const vaultModifyRef = this.service['app'].vault.on('modify', (file: TFile) => {
 			if (file.path === this.file.path) {
 				this.refresh();
 			}
@@ -95,7 +95,7 @@ export class InlineLogWidget extends MarkdownRenderChild {
 	 */
 	private async loadLogs(): Promise<void> {
 		try {
-			this.logs = await this.manager.getLogsForFile(this.file);
+			this.logs = await this.service.getLogsForFile(this.file);
 			this.applyFilters();
 		} catch (error) {
 			console.error('Failed to load logs:', error);
@@ -214,7 +214,7 @@ export class InlineLogWidget extends MarkdownRenderChild {
 				message
 			};
 
-			await this.manager.addLogEntry(this.file, entry);
+			await this.service.addLogEntry(this.file, entry);
 			input.value = '';
 			await this.refresh();
 		} catch (error) {

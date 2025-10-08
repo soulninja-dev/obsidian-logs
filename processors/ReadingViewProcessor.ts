@@ -82,11 +82,11 @@ export class ReadingViewProcessor {
 			return;
 		}
 
-		// Create the widget with the LogStreamManager
+		// Create the widget with the LogService
 		const widget = new InlineLogWidget(
 			el,
 			file,
-			this.plugin.logManager,
+			this.plugin.logService,
 			this.plugin.settings
 		);
 
