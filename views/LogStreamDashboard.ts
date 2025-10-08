@@ -46,7 +46,7 @@ export class LogStreamDashboard extends ItemView {
 	/**
 	 * Current search query string.
 	 */
-	private searchQuery: string;
+	private searchQuery: string = '';
 
 	/**
 	 * Current sort order for log entries.
@@ -140,7 +140,15 @@ export class LogStreamDashboard extends ItemView {
 	 */
 	private async loadLogs(): Promise<void> {
 		try {
+			console.log('[LogStream Dashboard] Loading logs...');
 			this.allLogs = await this.manager.getAllLogs();
+			console.log('[LogStream Dashboard] Loaded entries:', this.allLogs.length);
+
+			// Calculate unique files
+			const uniqueFiles = new Set(this.allLogs.map(log => log.file?.path).filter(path => path !== undefined));
+			console.log('[LogStream Dashboard] Unique files with entries:', uniqueFiles.size);
+			console.log('[LogStream Dashboard] File paths:', Array.from(uniqueFiles));
+
 			this.applyFilters();
 		} catch (error) {
 			console.error('Failed to load logs for dashboard:', error);
@@ -208,6 +216,32 @@ export class LogStreamDashboard extends ItemView {
 	}
 
 	/**
+	 * Re-render only the entries and stats sections without affecting the controls.
+	 * This prevents the search input from losing focus during filtering.
+	 */
+	private renderEntriesOnly(): void {
+		const container = this.contentEl;
+
+		// Remove existing stats and entries
+		const existingStats = container.querySelector('.logstream-stats');
+		const existingEntries = container.querySelector('.logstream-dashboard-entries');
+
+		if (!existingStats || !existingEntries) {
+			// Fallback to full render if containers don't exist
+			this.render();
+			return;
+		}
+
+		// Remove old sections
+		existingStats.remove();
+		existingEntries.remove();
+
+		// Re-render stats and entries
+		this.renderStats(container);
+		this.renderGroupedEntries(container);
+	}
+
+	/**
 	 * Render the control panel with search and grouping options.
 	 *
 	 * @param container - The parent container element
@@ -226,7 +260,7 @@ export class LogStreamDashboard extends ItemView {
 		this.registerDomEvent(searchInput, 'input', (e: Event) => {
 			this.searchQuery = (e.target as HTMLInputElement).value;
 			this.applyFilters();
-			this.render();
+			this.renderEntriesOnly();
 		});
 
 		// Group by selector
@@ -257,7 +291,7 @@ export class LogStreamDashboard extends ItemView {
 
 		this.registerDomEvent(groupSelect, 'change', (e: Event) => {
 			this.groupBy = (e.target as HTMLSelectElement).value as 'none' | 'file' | 'date';
-			this.render();
+			this.renderEntriesOnly();
 		});
 
 		groupLabel.appendChild(groupSelect);

@@ -194,90 +194,230 @@
 - [x] Implement onunload() cleanup
 - [x] Test plugin lifecycle
 
-## Phase 15: Testing & Bug Fixes
+---
 
-- [ ] Test on empty vault
-- [ ] Create test vault with multiple logstream files
-- [ ] Test adding log entries via quick-add
-- [ ] Test search functionality
-- [ ] Test sort toggle (newest ↔ oldest)
+## BUG FIXES - Critical Issues
+
+> See `bugfixes.md` for detailed analysis and specifications
+
+### Phase BF1: Critical Bug Fixes (P0 - Make Features Work)
+
+**Goal:** Dashboard and search functional with minimal changes
+
+**Note:** Frontmatter requirement (`tag: logs`) is INTENTIONAL and should be kept.
+
+#### File Discovery Debugging
+- [x] Add console.log to `LogStreamManager.buildIndex()`
+  - File: `managers/LogStreamManager.ts:131-165`
+  - Log: Total files, files indexed, index contents
+  - Goal: Understand if buildIndex is running and indexing files
+- [x] Add console.log to `LogStreamManager.isLogstreamFile()`
+  - File: `managers/LogStreamManager.ts:167-191`
+  - Log: Each file checked, frontmatter values, boolean result
+  - Goal: See if frontmatter check is working correctly
+- [x] Add console.log to `LogStreamDashboard.loadLogs()`
+  - File: `views/LogStreamDashboard.ts`
+  - Log: Number of entries loaded, number of files
+  - Goal: Verify dashboard is calling manager correctly
+- [x] Run plugin and check console output
+  - Open Obsidian dev tools (Cmd+Option+I)
+  - Reload plugin
+  - Check console for [LogStream] logs
+  - Identify where the breakdown occurs
+  - **FIXED:** Changed `tag` to `tags` and added array handling
+
+#### Search Initialization Fix
+- [ ] Initialize searchQuery in InlineLogWidget
+  - File: `ui/InlineLogWidget.ts:43` OR `:71`
+  - Change: `private searchQuery: string = '';`
+  - Fixes undefined variable preventing search
+- [ ] Initialize searchQuery in LogStreamDashboard
+  - File: `views/LogStreamDashboard.ts:49`
+  - Change: `private searchQuery: string = '';`
+- [ ] Test search initializes correctly
+  - Verify search filter works on first keystroke
+  - Verify no undefined errors in console
+
+### Phase BF2: Search UX Fix (P1 - Make Search Usable)
+
+**Goal:** Search works without losing focus (~1 hour)
+
+#### Partial Re-rendering Implementation
+- [ ] Add `renderEntriesOnly()` method to InlineLogWidget
+  - File: `ui/InlineLogWidget.ts`
+  - Implement method that only re-renders `.logstream-entries` container
+  - Preserves controls and search input
+- [ ] Update search event handler in InlineLogWidget
+  - File: `ui/InlineLogWidget.ts:227-231`
+  - Change `this.render()` to `this.renderEntriesOnly()`
+- [ ] Update sort event handler in InlineLogWidget
+  - Change to use `renderEntriesOnly()` instead of full render
+- [ ] Add `renderEntriesOnly()` method to LogStreamDashboard
+  - File: `views/LogStreamDashboard.ts`
+  - Similar implementation for dashboard entries
+- [ ] Update search event handler in LogStreamDashboard
+  - File: `views/LogStreamDashboard.ts:226-230`
+  - Change to use `renderEntriesOnly()`
+- [ ] Update sort/group event handlers in LogStreamDashboard
+  - Change to use `renderEntriesOnly()`
+
+#### Search UX Testing
+- [ ] Test inline widget search maintains focus
+  - Type multi-character search query
+  - Verify input stays focused throughout
+- [ ] Test dashboard search maintains focus
+  - Type multi-character search query
+  - Verify input stays focused
+- [ ] Test search clearing works correctly
+  - Clear search, verify all entries shown
+- [ ] Test search with no results
+  - Verify appropriate empty state message
+
+### Phase BF3: Migrate to ````logs Code Blocks (P2 - Architecture)
+
+**Goal:** Implement ````logs code blocks exclusively
+
+**Decision:** Use ````logs code blocks only (confirmed)
+- [ ] Rewrite `LogParser.parseLogsSection()`
+  - File: `data/LogParser.ts`
+  - Parse ````logs code block content instead of `<logs>` tags
+  - Update regex from `/<logs>([\s\S]*?)<\/logs>/` to `/```logs\n([\s\S]*?)\n```/`
+- [ ] Rewrite `LogParser.insertLogEntry()`
+  - Modify code block content instead of `<logs>` sections
+  - Ensure proper formatting inside code blocks
+- [ ] Update ReadingViewProcessor
+  - File: `processors/ReadingViewProcessor.ts`
+  - Remove `registerMarkdownPostProcessor()` for `<logs>` tags
+  - Keep only `registerMarkdownCodeBlockProcessor('logs')`
+- [ ] Verify LivePreviewExtension works correctly
+  - File: `processors/LivePreviewExtension.ts`
+  - Already detects ````logs blocks
+  - Should work once LogParser is updated
+- [ ] Migrate user files from `<logs>` to ````logs
+  - Manually or with script: convert `<logs></logs>` to ````logs blocks
+  - Preserve all log entry content
+  - Test with sample files first
+  - Verify all log data preserved after migration
+  - Verify widgets render correctly with new format
+  - Verify adding entries works
+
+### Phase BF4: Testing & Verification
+
+**Goal:** Ensure all bugs are fixed and no regressions
+
+#### Dashboard Testing
+- [ ] Test dashboard with files having frontmatter
+  - Files with `tag: logs` should still work
+- [ ] Test dashboard with files without frontmatter
+  - Files with just `<logs>` sections should appear
+- [ ] Test dashboard with mixed files
+  - Both types should appear correctly
 - [ ] Test dashboard aggregation
-- [ ] Test file with no logs section (create section)
-- [ ] Test file with existing logs (append to section)
-- [ ] Test concurrent file modifications
-- [ ] Test file deletion (cache cleanup)
-- [ ] Test file rename (index update)
-- [ ] Test with frontmatter `tag: logs`
-- [ ] Test without frontmatter tag (ensure not indexed)
-- [ ] Test cache invalidation on file changes
-- [ ] Test performance with 100+ log entries
-- [ ] Test performance with 10+ logstream files
-- [ ] Fix any bugs found
+  - Verify all log entries from all files display
+- [ ] Test dashboard stats
+  - Verify entry count and file count are accurate
 
-## Phase 16: Performance Optimization
+#### Search Testing (Complete)
+- [ ] Test inline search with various queries
+  - Single word, multi-word, special characters
+- [ ] Test dashboard search with various queries
+  - Cross-file search functionality
+- [ ] Test search performance with many entries
+  - 100+ entries, verify responsive
+- [ ] Test search empty states
+  - No results message displays correctly
+- [ ] Test search clearing
+  - Verify all entries return
 
-- [ ] Profile plugin load time (target: <100ms)
-- [ ] Profile index build time
-- [ ] Profile dashboard render time
-- [ ] Implement debouncing for file events if needed
-- [ ] Optimize viewport rendering in Live Preview
-- [ ] Add lazy loading for large log lists
-- [ ] Test with large vault (1000+ files)
-- [ ] Optimize cache hit rates
+#### Syntax Testing (Post-Decision)
+- [ ] Test chosen syntax in Reading View
+  - Verify widget renders correctly
+- [ ] Test chosen syntax in Live Preview
+  - Verify widget renders correctly
+  - Verify viewport performance
+- [ ] Test adding entries
+  - Verify entries write to correct format
+- [ ] Test editing entries
+  - Verify manual edits parse correctly
+- [ ] Verify unused syntax is properly removed
+  - No code processing removed syntax
 
-## Phase 17: Error Handling
+#### Regression Testing
+- [ ] Test settings persistence
+  - Verify settings still save/load correctly
+- [ ] Test event handling
+  - File modify, delete, rename events
+- [ ] Test cache invalidation
+  - Verify cache updates on file changes
+- [ ] Test quick-add functionality
+  - Both inline and dashboard
+- [ ] Test sort functionality
+  - Ascending/descending order
+- [ ] Test grouping in dashboard
+  - By file, by date, none
 
-- [ ] Add error handling for YAML parse failures
-- [ ] Add error handling for file read failures
-- [ ] Add error handling for file write failures
-- [ ] Add user-friendly error messages
-- [ ] Add console logging for debugging
-- [ ] Handle malformed log entries gracefully
-- [ ] Test error scenarios
+### Phase BF5: Documentation & Polish
 
-## Phase 18: Documentation
+**Goal:** Production-ready with clear documentation
 
-- [ ] Write README.md
-- [ ] Add plugin description
-- [ ] Add installation instructions
-- [ ] Add usage guide with examples
-- [ ] Add screenshots/GIFs of plugin in action
-- [ ] Document the log entry format
-- [ ] Document frontmatter requirements (`tag: logs`)
+#### Documentation Updates
+- [ ] Update `arch-impl-plan.md`
+  - Remove contradictions about syntax
+  - Document chosen syntax clearly
+  - Update examples to match implementation
+- [ ] Create/update README.md
+  - Clear usage instructions
+  - Examples with chosen syntax
+  - Screenshots if applicable
+- [ ] Document frontmatter requirements
+  - Explain `tag: logs` is optional
+  - Content-based discovery is automatic
 - [ ] Add troubleshooting section
-- [ ] Add changelog section
-- [ ] Add license (if applicable)
+  - Common issues and solutions
 
-## Phase 19: Polish & UX
+#### Code Cleanup
+- [ ] Remove dead code for unused syntax
+  - Clean up unused imports
+  - Remove commented-out code
+- [ ] Add code comments for complex logic
+  - Document why content-based discovery is needed
+  - Explain partial re-rendering approach
+- [ ] Run linter and fix issues
+  - `eslint ./src/`
+  - Address any warnings
 
-- [ ] Review all UI text for clarity
-- [ ] Ensure placeholder text is helpful
-- [ ] Add loading states if needed
-- [ ] Add empty states for no logs
-- [ ] Ensure keyboard navigation works
-- [ ] Test accessibility
-- [ ] Ensure mobile compatibility (if supported)
-- [ ] Add helpful tooltips
-- [ ] Polish animations/transitions
+#### Polish & UX Improvements
+- [ ] Add loading states to dashboard
+  - Show spinner while loading logs
+  - "Loading..." message
+- [ ] Improve error messages
+  - Clear user-facing errors
+  - Helpful suggestions
+- [ ] Add auto-frontmatter suggestion
+  - Detect files with `<logs>` but no frontmatter
+  - Offer to add `tag: logs` for better performance
+- [ ] Performance optimization
+  - Test with large vault (1000+ notes)
+  - Optimize if needed
 
-## Phase 20: Release Preparation
+---
 
-- [ ] Bump version in manifest.json
-- [ ] Update minAppVersion if needed
-- [ ] Test on minimum supported Obsidian version
-- [ ] Test on latest Obsidian version
-- [ ] Test on Windows
-- [ ] Test on macOS
-- [ ] Test on Linux
-- [ ] Build production bundle
-- [ ] Minify and optimize bundle size
-- [ ] Create release notes
-- [ ] Tag release in git
-- [ ] Submit to Obsidian plugin store (or distribute)
+## Notes
 
-## Post-Release
+### Bug Fix Priority
 
-- [ ] Monitor for bug reports
-- [ ] Gather user feedback
-- [ ] Plan future enhancements
-- [ ] Maintain compatibility with Obsidian updates
+**Phase BF1 (Critical)** - Without these, core features don't work:
+- Dashboard empty (even with proper frontmatter)
+- Search broken (uninitialized variable)
+
+**Phase BF2 (High)** - Features work but UX is terrible:
+- Search loses focus every keystroke
+
+**Phase BF3 (Medium)** - Wrong syntax implementation:
+- Need to migrate from `<logs>` tags to ````logs blocks
+- Requires LogParser rewrite
+
+**Phase BF4 & BF5** - Quality and polish:
+- Thorough testing
+- Documentation
+- Production readiness

@@ -40,7 +40,7 @@ export class InlineLogWidget extends MarkdownRenderChild {
 	/**
 	 * Current search query
 	 */
-	private searchQuery: string;
+	private searchQuery: string = '';
 
 	/**
 	 * Current sort order (desc = newest first, asc = oldest first)
@@ -147,6 +147,22 @@ export class InlineLogWidget extends MarkdownRenderChild {
 	}
 
 	/**
+	 * Re-render only the entries section without affecting the controls.
+	 * This prevents the search input from losing focus during filtering.
+	 */
+	private renderEntriesOnly(): void {
+		const entriesContainer = this.containerEl.querySelector('.logstream-entries') as HTMLElement;
+		if (!entriesContainer) {
+			// Fallback to full render if container doesn't exist
+			this.render();
+			return;
+		}
+
+		entriesContainer.empty();
+		this.renderEntries(entriesContainer);
+	}
+
+	/**
 	 * Render the quick-add input interface.
 	 * Creates an input field and add button for creating new log entries.
 	 *
@@ -227,7 +243,7 @@ export class InlineLogWidget extends MarkdownRenderChild {
 		this.registerDomEvent(searchInput, 'input', (e: Event) => {
 			this.searchQuery = (e.target as HTMLInputElement).value;
 			this.applyFilters();
-			this.render();
+			this.renderEntriesOnly();
 		});
 
 		// Sort toggle button
@@ -239,7 +255,7 @@ export class InlineLogWidget extends MarkdownRenderChild {
 		this.registerDomEvent(sortBtn, 'click', () => {
 			this.sortOrder = this.sortOrder === 'desc' ? 'asc' : 'desc';
 			this.applyFilters();
-			this.render();
+			this.renderEntriesOnly();
 		});
 	}
 

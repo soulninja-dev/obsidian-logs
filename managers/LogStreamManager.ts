@@ -118,11 +118,23 @@ export class LogStreamManager extends Component {
 	 * Scans all markdown files and indexes those with the 'logs' tag.
 	 */
 	private async buildIndex(): Promise<void> {
+		console.log('[LogStream] Building index...');
 		const files = this.app.vault.getMarkdownFiles();
+		console.log('[LogStream] Total markdown files found:', files.length);
 
+		let indexedCount = 0;
 		for (const file of files) {
-			await this.indexFile(file);
+			console.log('[LogStream] Processing file:', file.path);
+			const isLogstream = this.isLogstreamFile(file);
+			if (isLogstream) {
+				await this.indexFile(file);
+				indexedCount++;
+				console.log('[LogStream] Indexed file:', file.path);
+			}
 		}
+
+		console.log('[LogStream] Index build complete. Total indexed files:', indexedCount);
+		console.log('[LogStream] Index contents:', Array.from(this.logstreamIndex.keys()));
 	}
 
 	/**
@@ -165,28 +177,42 @@ export class LogStreamManager extends Component {
 	 * @returns True if the file is a logstream file
 	 */
 	private isLogstreamFile(file: TFile): boolean {
+		console.log('[LogStream] Checking if file is logstream:', file.path);
 		const cache = this.app.metadataCache.getFileCache(file);
+		console.log('[LogStream]   Cache exists:', !!cache);
 
 		if (!cache || !cache.frontmatter) {
+			console.log('[LogStream]   No cache or frontmatter, returning false');
 			return false;
 		}
 
 		const frontmatter = cache.frontmatter;
+		console.log('[LogStream]   Frontmatter:', JSON.stringify(frontmatter, null, 2));
 
-		// Check for 'tag: logs' (singular)
-		if (frontmatter.tag === 'logs') {
-			return true;
+		// Check for 'tags: logs' - can be string or array
+		if (frontmatter.tags) {
+			if (typeof frontmatter.tags === 'string' && frontmatter.tags === 'logs') {
+				console.log('[LogStream]   ✓ Found via tags (string):', file.path);
+				return true;
+			}
+			if (Array.isArray(frontmatter.tags) && frontmatter.tags.includes('logs')) {
+				console.log('[LogStream]   ✓ Found via tags (array):', file.path);
+				return true;
+			}
 		}
 
 		// Check for 'tags' field (can be string or array)
 		if (frontmatter.tags) {
 			// Use parseFrontMatterTags to normalize tags
 			const tags = parseFrontMatterTags(frontmatter);
+			console.log('[LogStream]   Parsed tags:', tags);
 			if (tags && tags.includes('logs')) {
+				console.log('[LogStream]   ✓ Found via tags (array):', file.path);
 				return true;
 			}
 		}
 
+		console.log('[LogStream]   No match, returning false');
 		return false;
 	}
 
