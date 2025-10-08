@@ -4,11 +4,11 @@ import type { LogEntry } from '../models';
 /**
  * LogParser - Core parser for LogStream plugin
  *
- * Handles parsing and serialization of log entries within <logs></logs> sections.
+ * Handles parsing and serialization of log entries within ```logs code blocks.
  * Log entries are stored with YAML metadata blocks separated by --- markers.
  *
  * Format:
- * <logs>
+ * ```logs
  * timestamp: 2024-10-08T14:30:00.000Z
  * ---
  * Log message here
@@ -16,11 +16,11 @@ import type { LogEntry } from '../models';
  * timestamp: 2024-10-08T15:45:00.000Z
  * ---
  * Another log message
- * </logs>
+ * ```
  */
 export class LogParser {
-	/** Regular expression to match <logs></logs> sections */
-	static readonly LOGS_REGEX = /<logs>([\s\S]*?)<\/logs>/g;
+	/** Regular expression to match ```logs code blocks */
+	static readonly LOGS_REGEX = /```logs\n([\s\S]*?)\n```/g;
 
 	/** Separator between metadata and message blocks */
 	static readonly ENTRY_SEPARATOR = '\n---\n';
@@ -33,7 +33,7 @@ export class LogParser {
 	 * @returns Object with logs content and offsets, or null if no logs section found
 	 */
 	static parseLogsSection(content: string): { content: string; startOffset: number; endOffset: number } | null {
-		const regex = /<logs>([\s\S]*?)<\/logs>/;
+		const regex = /```logs\n([\s\S]*?)\n```/;
 		const match = regex.exec(content);
 
 		if (!match) return null;
@@ -49,7 +49,7 @@ export class LogParser {
 	 * Parse log entries from logs section content.
 	 * Splits content by ENTRY_SEPARATOR and parses each metadata/message pair.
 	 *
-	 * @param logsContent - Content from within <logs></logs> tags
+	 * @param logsContent - Content from within ```logs code blocks
 	 * @returns Array of parsed LogEntry objects
 	 */
 	static parseLogEntries(logsContent: string): LogEntry[] {
@@ -134,19 +134,19 @@ export class LogParser {
 
 	/**
 	 * Create a complete logs section with multiple entries.
-	 * Wraps serialized entries in <logs></logs> tags.
+	 * Wraps serialized entries in ```logs code block.
 	 *
 	 * @param entries - Array of LogEntry objects to serialize
 	 * @returns Complete logs section as markdown string
 	 */
 	static createLogsSection(entries: LogEntry[]): string {
 		if (!entries || entries.length === 0) {
-			return '<logs>\n</logs>';
+			return '```logs\n```';
 		}
 
 		// Join entries with double newline (blank line separator)
 		const serialized = entries.map(e => this.serializeLogEntry(e)).join('\n\n');
-		return `<logs>\n${serialized}\n</logs>`;
+		return `\`\`\`logs\n${serialized}\n\`\`\``;
 	}
 
 	/**
@@ -165,7 +165,7 @@ export class LogParser {
 		if (!section) {
 			// Create new logs section at the end of the file
 			const separator = content.trim() ? '\n\n' : '';
-			return content + separator + '<logs>\n' + serialized + '\n</logs>';
+			return content + separator + '```logs\n' + serialized + '\n```';
 		}
 
 		// Insert into existing logs section
@@ -185,6 +185,6 @@ export class LogParser {
 			newLogsContent = serialized + '\n\n' + logsContent;
 		}
 
-		return before + '<logs>\n' + newLogsContent + '\n</logs>' + after;
+		return before + '```logs\n' + newLogsContent + '\n```' + after;
 	}
 }

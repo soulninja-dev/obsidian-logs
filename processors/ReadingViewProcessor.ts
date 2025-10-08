@@ -7,13 +7,11 @@ import { InlineLogWidget } from '../ui/InlineLogWidget';
  *
  * This processor is responsible for:
  * - Registering markdown processors for ```logs code blocks
- * - Registering markdown post-processors for <logs></logs> HTML tags
  * - Creating and mounting InlineLogWidget components
  * - Managing component lifecycle through the context
  *
  * **Architecture:**
  * - Uses Plugin.registerMarkdownCodeBlockProcessor for ```logs blocks
- * - Uses Plugin.registerMarkdownPostProcessor for <logs> HTML tags
  * - Delegates rendering to InlineLogWidget
  * - Ensures proper cleanup via MarkdownPostProcessorContext.addChild()
  *
@@ -24,16 +22,11 @@ import { InlineLogWidget } from '../ui/InlineLogWidget';
  * ```
  *
  * **Supported Syntax:**
- * 1. Code block syntax:
- *    ````
- *    ```logs
- *    ```
- *    ````
- *
- * 2. HTML tag syntax:
- *    ```html
- *    <logs></logs>
- *    ```
+ * Code block syntax:
+ * ````
+ * ```logs
+ * ```
+ * ````
  */
 export class ReadingViewProcessor {
 	constructor(private plugin: LogStreamPlugin) {}
@@ -47,11 +40,6 @@ export class ReadingViewProcessor {
 		this.plugin.registerMarkdownCodeBlockProcessor(
 			'logs',
 			this.processLogsBlock.bind(this)
-		);
-
-		// Register processor for <logs></logs> HTML tags
-		this.plugin.registerMarkdownPostProcessor(
-			this.processLogsHtmlTag.bind(this)
 		);
 	}
 
@@ -69,27 +57,6 @@ export class ReadingViewProcessor {
 		ctx: MarkdownPostProcessorContext
 	): void {
 		this.createWidget(el, ctx);
-	}
-
-	/**
-	 * Process <logs></logs> HTML tags.
-	 * Searches for all <logs> elements and converts them to widgets.
-	 *
-	 * @param element - The root element to search within
-	 * @param context - The markdown post-processor context
-	 */
-	private processLogsHtmlTag(
-		element: HTMLElement,
-		context: MarkdownPostProcessorContext
-	): void {
-		// Find all <logs> elements
-		const logsElements = element.querySelectorAll('logs');
-
-		for (const logsEl of Array.from(logsElements)) {
-			if (logsEl instanceof HTMLElement) {
-				this.createWidget(logsEl, context);
-			}
-		}
 	}
 
 	/**
