@@ -297,3 +297,15 @@
   - Should work once LogParser is updated
 - [x] - Verify widgets render correctly with new format
   - Verify adding entries works
+
+## MORE CHANGES
+
+### Removing Dashboard
+
+**Goal:** Remove anything related to dashboard
+
+- [x] Remove all instances of dashboard in `main.ts`
+- [x] Delete `views/LogStreamDashboard.ts`
+- [x] Edit `models/Settings.ts` and ensure that everything else remains the same and remove any dashboard content.
+- [x] Edit `settings/SettingsTab.ts` and do the same
+- [x] Remove dashboard styling from `styles.css`
