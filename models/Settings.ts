@@ -32,13 +32,6 @@ export interface LogStreamSettings {
 	quickAddPlaceholder: string;
 
 	/**
-	 * Preferred position for the LogStream dashboard view.
-	 * - 'left': Dashboard opens in the left sidebar
-	 * - 'right': Dashboard opens in the right sidebar
-	 */
-	dashboardPosition: 'left' | 'right';
-
-	/**
 	 * Maximum number of log entries allowed per file.
 	 * This prevents performance issues from files with excessive log entries.
 	 * When this limit is reached, older entries may need to be archived or removed.
@@ -54,6 +47,5 @@ export const DEFAULT_SETTINGS: LogStreamSettings = {
 	dateFormat: 'PPpp',
 	defaultSortOrder: 'desc',
 	quickAddPlaceholder: 'Add log entry...',
-	dashboardPosition: 'right',
 	maxEntriesPerFile: 1000
 };

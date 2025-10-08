@@ -4,7 +4,6 @@ import { LogStreamSettingsTab } from "./settings/SettingsTab";
 import { LogStreamManager } from "./managers/LogStreamManager";
 import { ReadingViewProcessor } from "./processors/ReadingViewProcessor";
 import { createLivePreviewExtension } from "./processors/LivePreviewExtension";
-import { VIEW_TYPE_LOGSTREAM, LogStreamDashboard } from "./views/LogStreamDashboard";
 import { executeAddLogEntry } from "./commands/AddLogEntryCommand";
 
 export default class LogStreamPlugin extends Plugin {
@@ -28,24 +27,6 @@ export default class LogStreamPlugin extends Plugin {
 			// Register the Live Preview extension for ```logs blocks in editor
 			this.registerEditorExtension(createLivePreviewExtension(this));
 
-			// Register the LogStream Dashboard view
-			this.registerView(
-				VIEW_TYPE_LOGSTREAM,
-				(leaf) => new LogStreamDashboard(leaf, this.logManager, this.settings)
-			);
-
-			// Add ribbon icon for dashboard
-			this.addRibbonIcon('list-ordered', 'Open Log Stream Dashboard', () => {
-				this.activateDashboard();
-			});
-
-			// Add command to open dashboard
-			this.addCommand({
-				id: 'open-logstream-dashboard',
-				name: 'Open Log Stream Dashboard',
-				callback: () => this.activateDashboard()
-			});
-
 			// Add command to add log entry to current file
 			this.addCommand({
 				id: 'add-log-entry',
@@ -61,27 +42,6 @@ export default class LogStreamPlugin extends Plugin {
 	onunload() {
 		// LogStreamManager cleanup is handled automatically via this.addChild()
 		// No additional cleanup needed at this time
-	}
-
-	async activateDashboard() {
-		const { workspace } = this.app;
-
-		let leaf = workspace.getLeavesOfType(VIEW_TYPE_LOGSTREAM)[0];
-
-		if (!leaf) {
-			const newLeaf = workspace.getRightLeaf(false);
-			if (newLeaf) {
-				leaf = newLeaf;
-				await leaf.setViewState({
-					type: VIEW_TYPE_LOGSTREAM,
-					active: true
-				});
-			}
-		}
-
-		if (leaf) {
-			workspace.revealLeaf(leaf);
-		}
 	}
 
 	async loadSettings() {

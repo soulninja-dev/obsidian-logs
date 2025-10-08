@@ -81,23 +81,6 @@ export class LogStreamSettingsTab extends PluginSettingTab {
 					})
 			);
 
-		// Dashboard Position Setting
-		new Setting(containerEl)
-			.setName("Dashboard position")
-			.setDesc(
-				"Preferred sidebar position for the LogStream dashboard view"
-			)
-			.addDropdown((dropdown) =>
-				dropdown
-					.addOption("left", "Left sidebar")
-					.addOption("right", "Right sidebar")
-					.setValue(this.plugin.settings.dashboardPosition)
-					.onChange(async (value) => {
-						this.plugin.settings.dashboardPosition = value as 'left' | 'right';
-						await this.plugin.saveSettings();
-					})
-			);
-
 		// Max Entries Per File Setting
 		new Setting(containerEl)
 			.setName("Max entries per file")
@@ -122,7 +105,7 @@ export class LogStreamSettingsTab extends PluginSettingTab {
 
 		const aboutDiv = containerEl.createDiv();
 		aboutDiv.createEl("p", {
-			text: "LogStream enables structured, reverse-chronological logging within your notes. Use the <logs></logs> tag in your notes to create log widgets, or open the dashboard to view all logs across your vault.",
+			text: "LogStream enables structured, reverse-chronological logging within your notes. Use the ```logs code blocks in your notes to create log widgets.",
 		});
 
 		aboutDiv.createEl("p", {

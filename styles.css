@@ -221,146 +221,6 @@
 }
 
 /* ========================================================================
-   DASHBOARD VIEW - Main Container
-   ======================================================================== */
-
-.logstream-dashboard {
-	padding: 16px;
-	height: 100%;
-	overflow-y: auto;
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-}
-
-/* ========================================================================
-   DASHBOARD VIEW - Header
-   ======================================================================== */
-
-.logstream-dashboard-header {
-	padding-bottom: 12px;
-	border-bottom: 2px solid var(--background-modifier-border);
-}
-
-.logstream-dashboard-header h4 {
-	margin: 0;
-	font-size: var(--font-ui-medium);
-	color: var(--text-normal);
-	font-weight: 600;
-}
-
-/* ========================================================================
-   DASHBOARD VIEW - Controls
-   ======================================================================== */
-
-.logstream-dashboard-controls {
-	display: flex;
-	gap: 8px;
-	flex-wrap: wrap;
-	align-items: center;
-	padding: 8px 0;
-}
-
-.logstream-dashboard-controls .logstream-search {
-	min-width: 200px;
-}
-
-.logstream-group-select {
-	padding: 6px 12px;
-	background-color: var(--background-primary);
-	border: 1px solid var(--background-modifier-border);
-	border-radius: 4px;
-	color: var(--text-normal);
-	font-size: var(--font-ui-small);
-	cursor: pointer;
-	transition: border-color 0.15s ease;
-}
-
-.logstream-group-select:hover {
-	border-color: var(--background-modifier-border-hover);
-}
-
-.logstream-group-select:focus {
-	outline: none;
-	border-color: var(--interactive-accent);
-}
-
-/* ========================================================================
-   DASHBOARD VIEW - Stats
-   ======================================================================== */
-
-.logstream-stats {
-	padding: 8px 12px;
-	background-color: var(--background-secondary);
-	border-radius: 4px;
-	font-size: var(--font-ui-smaller);
-	color: var(--text-muted);
-}
-
-.logstream-stats span {
-	font-weight: 500;
-}
-
-/* ========================================================================
-   DASHBOARD VIEW - Entries Container
-   ======================================================================== */
-
-.logstream-dashboard-entries {
-	display: flex;
-	flex-direction: column;
-	gap: 20px;
-	flex: 1;
-	overflow-y: auto;
-}
-
-/* ========================================================================
-   DASHBOARD VIEW - Group (File Grouping)
-   ======================================================================== */
-
-.logstream-group {
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	padding: 12px;
-	background-color: var(--background-secondary);
-	border: 1px solid var(--background-modifier-border);
-	border-radius: 6px;
-}
-
-.logstream-group-header {
-	margin: 0 0 8px 0;
-	padding: 8px;
-	font-size: var(--font-ui-small);
-	font-weight: 600;
-	color: var(--text-accent);
-	background-color: var(--background-primary);
-	border-radius: 4px;
-	cursor: pointer;
-	transition: all 0.15s ease;
-}
-
-.logstream-group-header:hover {
-	background-color: var(--background-modifier-hover);
-	color: var(--text-accent-hover);
-}
-
-.logstream-group-header:active {
-	transform: translateX(2px);
-}
-
-/* Dashboard entries inside groups */
-.logstream-group .logstream-entry {
-	padding: 10px;
-	background-color: var(--background-primary);
-	border-radius: 4px;
-	transition: background-color 0.15s ease;
-}
-
-.logstream-group .logstream-entry:hover {
-	background-color: var(--background-modifier-hover);
-}
-
-/* ========================================================================
    RESPONSIVE DESIGN - Mobile & Small Screens
    ======================================================================== */
 
@@ -395,20 +255,6 @@
 	.logstream-entries {
 		max-height: 300px;
 	}
-
-	.logstream-dashboard {
-		padding: 12px;
-		gap: 12px;
-	}
-
-	.logstream-dashboard-controls {
-		flex-direction: column;
-		align-items: stretch;
-	}
-
-	.logstream-group-select {
-		width: 100%;
-	}
 }
 
 /* ========================================================================
@@ -419,8 +265,7 @@
 .logstream-quick-input:focus-visible,
 .logstream-search:focus-visible,
 .logstream-sort-btn:focus-visible,
-.logstream-quick-btn:focus-visible,
-.logstream-group-select:focus-visible {
+.logstream-quick-btn:focus-visible {
 	outline: 2px solid var(--interactive-accent);
 	outline-offset: 2px;
 }
@@ -430,8 +275,7 @@
 	.logstream-quick-input,
 	.logstream-search,
 	.logstream-sort-btn,
-	.logstream-quick-btn,
-	.logstream-group-header {
+	.logstream-quick-btn {
 		transition: none;
 	}
 }

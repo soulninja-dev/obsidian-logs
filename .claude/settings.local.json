@@ -14,7 +14,8 @@
       "Bash(/usr/bin/npm run build)",
       "Bash(/Users/soul/.nvm/versions/node/v22.17.0/bin/node --version)",
       "Bash(/Users/soul/.nvm/versions/node/v22.17.0/bin/npm --version)",
-      "Bash(/Users/soul/.nvm/versions/node/v22.17.0/bin/npm run build)"
+      "Bash(/Users/soul/.nvm/versions/node/v22.17.0/bin/npm run build)",
+      "Bash(test:*)"
     ],
     "deny": [],
     "ask": []
