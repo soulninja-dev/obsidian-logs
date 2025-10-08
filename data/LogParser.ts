@@ -1,29 +1,28 @@
-import { parseYaml, stringifyYaml } from 'obsidian';
 import type { LogEntry } from '../models';
 
 /**
  * LogParser - Core parser for LogStream plugin
  *
  * Handles parsing and serialization of log entries within ```logs code blocks.
- * Log entries are stored with YAML metadata blocks separated by --- markers.
+ * Log entries are stored as JSON array for robust multi-line support.
  *
  * Format:
  * ```logs
- * timestamp: 2024-10-08T14:30:00.000Z
- * ---
- * Log message here
- *
- * timestamp: 2024-10-08T15:45:00.000Z
- * ---
- * Another log message
+ * [
+ *   {
+ *     "timestamp": "2024-10-08T14:30:00.000Z",
+ *     "message": "Log message here\nwith newlines"
+ *   },
+ *   {
+ *     "timestamp": "2024-10-08T15:45:00.000Z",
+ *     "message": "Another log message"
+ *   }
+ * ]
  * ```
  */
 export class LogParser {
 	/** Regular expression to match ```logs code blocks */
 	static readonly LOGS_REGEX = /```logs\n([\s\S]*?)\n```/g;
-
-	/** Separator between metadata and message blocks */
-	static readonly ENTRY_SEPARATOR = '\n---\n';
 
 	/**
 	 * Parse logs section from file content.
@@ -47,106 +46,58 @@ export class LogParser {
 
 	/**
 	 * Parse log entries from logs section content.
-	 * Splits content by ENTRY_SEPARATOR and parses each metadata/message pair.
+	 * Parses JSON array of log entries.
 	 *
 	 * @param logsContent - Content from within ```logs code blocks
 	 * @returns Array of parsed LogEntry objects
 	 */
 	static parseLogEntries(logsContent: string): LogEntry[] {
-		const entries: LogEntry[] = [];
-
 		if (!logsContent || logsContent.trim() === '') {
-			return entries;
+			return [];
 		}
-
-		// Split entries by double newline (blank line between entries)
-		// Each entry is: metadata\n---\nmessage
-		const rawEntries = logsContent.split(/\n\n+/);
-
-		for (const rawEntry of rawEntries) {
-			const trimmed = rawEntry.trim();
-			if (!trimmed) continue;
-
-			// Split into metadata and message by the separator
-			const parts = trimmed.split(this.ENTRY_SEPARATOR);
-
-			if (parts.length >= 2) {
-				const metadataBlock = parts[0].trim();
-				const messageBlock = parts.slice(1).join(this.ENTRY_SEPARATOR).trim();
-
-				try {
-					const entry = this.parseEntry(metadataBlock, messageBlock);
-					if (entry) entries.push(entry);
-				} catch (e) {
-					console.error('Failed to parse log entry:', e);
-				}
-			}
-		}
-
-		return entries;
-	}
-
-	/**
-	 * Parse a single log entry from metadata and message blocks.
-	 *
-	 * @param metadataBlock - YAML metadata block
-	 * @param messageBlock - Log message text
-	 * @returns Parsed LogEntry or null if invalid
-	 */
-	private static parseEntry(metadataBlock: string, messageBlock: string): LogEntry | null {
-		if (!metadataBlock || !messageBlock) return null;
 
 		try {
-			// Parse YAML frontmatter
-			const metadata = parseYaml(metadataBlock) as any;
+			const parsed = JSON.parse(logsContent);
 
-			if (!metadata || typeof metadata !== 'object') {
-				console.warn('Invalid metadata block:', metadataBlock);
-				return null;
+			// Ensure we have an array
+			if (!Array.isArray(parsed)) {
+				console.warn('Logs content is not an array:', parsed);
+				return [];
 			}
 
-			return {
-				timestamp: metadata.timestamp || new Date().toISOString(),
-				message: messageBlock,
-				metadata: metadata
-			};
+			// Validate and convert to LogEntry objects
+			return parsed.map((entry: any) => ({
+				timestamp: entry.timestamp || new Date().toISOString(),
+				message: entry.message || '',
+				metadata: entry.metadata || { timestamp: entry.timestamp }
+			}));
 		} catch (e) {
-			console.error('Failed to parse YAML metadata:', e);
-			return null;
+			console.error('Failed to parse log entries JSON:', e);
+			return [];
 		}
-	}
-
-	/**
-	 * Serialize a log entry to markdown format.
-	 * Creates a YAML metadata block followed by the separator and message.
-	 *
-	 * @param entry - LogEntry to serialize
-	 * @returns Serialized markdown string
-	 */
-	static serializeLogEntry(entry: LogEntry): string {
-		const metadata = {
-			timestamp: entry.timestamp
-		};
-
-		const yamlBlock = stringifyYaml(metadata).trim();
-		return `${yamlBlock}${this.ENTRY_SEPARATOR}${entry.message}`;
 	}
 
 	/**
 	 * Create a complete logs section with multiple entries.
-	 * Wraps serialized entries in ```logs code block.
+	 * Serializes entries as JSON array and wraps in ```logs code block.
 	 *
 	 * @param entries - Array of LogEntry objects to serialize
 	 * @returns Complete logs section as markdown string
 	 */
 	static createLogsSection(entries: LogEntry[]): string {
 		if (!entries || entries.length === 0) {
-			return '```logs\n```';
+			return '```logs\n[]\n```';
 		}
 
-		// Join entries with double newline (blank line separator)
-		const serialized = entries.map(e => this.serializeLogEntry(e)).join('\n\n');
-		return `\`\`\`logs\n${serialized}\n\`\`\``;
+		// Convert to simple objects for JSON serialization
+		const jsonObjects = entries.map(entry => ({
+			timestamp: entry.timestamp,
+			message: entry.message
+		}));
+
+		// Pretty-print with 2-space indentation for readability
+		const jsonString = JSON.stringify(jsonObjects, null, 2);
+		return `\`\`\`logs\n${jsonString}\n\`\`\``;
 	}
 
 	/**
@@ -160,31 +111,24 @@ export class LogParser {
 	 */
 	static insertLogEntry(content: string, entry: LogEntry, position: 'start' | 'end' = 'end'): string {
 		const section = this.parseLogsSection(content);
-		const serialized = this.serializeLogEntry(entry);
 
 		if (!section) {
 			// Create new logs section at the end of the file
 			const separator = content.trim() ? '\n\n' : '';
-			return content + separator + '```logs\n' + serialized + '\n```';
+			return content + separator + this.createLogsSection([entry]);
 		}
 
-		// Insert into existing logs section
+		// Parse existing entries and add new one
+		const existingEntries = this.parseLogEntries(section.content);
+
+		const newEntries = position === 'end'
+			? [...existingEntries, entry]
+			: [entry, ...existingEntries];
+
+		// Replace the logs section with updated content
 		const before = content.substring(0, section.startOffset);
 		const after = content.substring(section.endOffset);
-		const logsContent = section.content;
 
-		let newLogsContent: string;
-		if (logsContent.trim() === '') {
-			// Empty logs section - just add the entry
-			newLogsContent = '\n' + serialized;
-		} else if (position === 'end') {
-			// Append to end with blank line separator
-			newLogsContent = logsContent + '\n\n' + serialized;
-		} else {
-			// Prepend to start with blank line separator
-			newLogsContent = serialized + '\n\n' + logsContent;
-		}
-
-		return before + '```logs\n' + newLogsContent + '\n```' + after;
+		return before + this.createLogsSection(newEntries) + after;
 	}
 }

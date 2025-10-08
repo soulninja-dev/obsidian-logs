@@ -5,6 +5,7 @@ import { LogService } from "./data/LogService";
 import { ReadingViewProcessor } from "./processors/ReadingViewProcessor";
 import { createLivePreviewExtension } from "./processors/LivePreviewExtension";
 import { executeAddLogEntry } from "./commands/AddLogEntryCommand";
+import { executeAddLogStream } from "./commands/AddLogStreamCommand";
 
 export default class LogStreamPlugin extends Plugin {
 	settings: LogStreamSettings;
@@ -28,6 +29,13 @@ export default class LogStreamPlugin extends Plugin {
 			id: 'add-log-entry',
 			name: 'Add log entry to current file',
 			callback: () => executeAddLogEntry(this)
+		});
+
+		// Add command to add log stream to current file
+		this.addCommand({
+			id: 'add-log-stream',
+			name: 'Add Log Stream to Current file',
+			callback: () => executeAddLogStream(this)
 		});
 
 		// This adds a settings tab so the user can configure various aspects of the plugin

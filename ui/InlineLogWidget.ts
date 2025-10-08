@@ -171,9 +171,8 @@ export class InlineLogWidget extends MarkdownRenderChild {
 	private renderQuickAdd(container: HTMLElement): void {
 		const quickAddContainer = container.createDiv('logstream-quick-add');
 
-		const input = quickAddContainer.createEl('input', {
-			type: 'text',
-			placeholder: this.settings.quickAddPlaceholder,
+		const textarea = quickAddContainer.createEl('textarea', {
+			placeholder: this.settings.quickAddPlaceholder + ' (Cmd/Ctrl+Enter to submit)',
 			cls: 'logstream-quick-input'
 		});
 
@@ -184,14 +183,14 @@ export class InlineLogWidget extends MarkdownRenderChild {
 
 		// Handle add button click
 		this.registerDomEvent(addBtn, 'click', async () => {
-			await this.handleAddEntry(input);
+			await this.handleAddEntry(textarea);
 		});
 
-		// Handle Enter key in input
-		this.registerDomEvent(input, 'keydown', async (e: KeyboardEvent) => {
-			if (e.key === 'Enter') {
+		// Handle Cmd/Ctrl+Enter to submit, Enter for newline
+		this.registerDomEvent(textarea, 'keydown', async (e: KeyboardEvent) => {
+			if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
 				e.preventDefault();
-				await this.handleAddEntry(input);
+				await this.handleAddEntry(textarea);
 			}
 		});
 	}
@@ -200,9 +199,9 @@ export class InlineLogWidget extends MarkdownRenderChild {
 	 * Handle adding a new log entry.
 	 * Validates input, creates entry, and refreshes the widget.
 	 *
-	 * @param input - The input element containing the log message
+	 * @param input - The textarea element containing the log message
 	 */
-	private async handleAddEntry(input: HTMLInputElement): Promise<void> {
+	private async handleAddEntry(input: HTMLTextAreaElement): Promise<void> {
 		const message = input.value.trim();
 		if (!message) {
 			return;
@@ -254,6 +253,7 @@ export class InlineLogWidget extends MarkdownRenderChild {
 
 		this.registerDomEvent(sortBtn, 'click', () => {
 			this.sortOrder = this.sortOrder === 'desc' ? 'asc' : 'desc';
+			sortBtn.setText(this.sortOrder === 'desc' ? '↓ Newest' : '↑ Oldest');
 			this.applyFilters();
 			this.renderEntriesOnly();
 		});

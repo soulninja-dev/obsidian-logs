@@ -47,17 +47,22 @@
 .logstream-quick-add {
 	display: flex;
 	gap: 8px;
-	align-items: center;
+	align-items: flex-start;
 }
 
 .logstream-quick-input {
 	flex: 1;
-	padding: 6px 12px;
+	padding: 8px 12px;
 	background-color: var(--background-primary);
 	border: 1px solid var(--background-modifier-border);
 	border-radius: 4px;
 	color: var(--text-normal);
 	font-size: var(--font-ui-small);
+	font-family: var(--font-interface);
+	line-height: 1.5;
+	min-height: 60px;
+	max-height: 200px;
+	resize: vertical;
 	transition: border-color 0.15s ease;
 }
 
@@ -82,6 +87,7 @@
 	cursor: pointer;
 	transition: background-color 0.15s ease;
 	white-space: nowrap;
+	min-width: 100px;
 }
 
 .logstream-quick-btn:hover {
@@ -132,6 +138,7 @@
 	cursor: pointer;
 	transition: all 0.15s ease;
 	white-space: nowrap;
+	min-width: 100px;
 }
 
 .logstream-sort-btn:hover {
