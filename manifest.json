@@ -1,7 +1,7 @@
 {
 	"id": "logstream",
 	"name": "Log Stream",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "0.15.0",
 	"description": "a stream-style logger for obsidian",
 	"author": "soulninja-dev",
