@@ -1,10 +1,18 @@
-LogStream lets you add and view quick log entries right inside your obsidian notes — no switching tabs or editing markdown manually.
+## LogStream
 
-wherever you add a
+LogStream lets you jot quick log entries directly inside your Obsidian notes — no tab switching, no manual markdown edits.
+
+Just drop in a
 \```logs
 \```
-block, it turns into an interactive log interface like this ⬇️.
+block, and it turns into an interactive log feed like this ⬇️
 
-btw, the log data is also stored inside the same file, but hidden within the code block. so this is extremely lightweight and doesnt create new files / create any mess.
+btw, your log data stays right inside the same note — stored invisibly within the code block. it’s super lightweight and keeps your vault clean (no extra files, no clutter).
 
 <img width="832" height="491" alt="image" src="https://github.com/user-attachments/assets/06d89639-835e-4d90-8ffe-77072cd661b8" />
+
+
+## commands
+1.	Create a LogStream in the current note
+2.	Add a new log entry to the current LogStream
+
