@@ -7,9 +7,6 @@ import type LogStreamPlugin from "../main";
  * Provides a user interface for configuring plugin settings including:
  * - Date format customization
  * - Default sort order preference
- * - Quick-add input placeholder text
- * - Dashboard position preference
- * - Maximum entries per file limit
  */
 export class LogStreamSettingsTab extends PluginSettingTab {
 	plugin: LogStreamPlugin;
@@ -64,31 +61,12 @@ export class LogStreamSettingsTab extends PluginSettingTab {
 					})
 			);
 
-		// Max Entries Per File Setting
-		new Setting(containerEl)
-			.setName("Max entries per file")
-			.setDesc(
-				"Maximum number of log entries allowed per file. This prevents performance issues from files with excessive log entries. When this limit is reached, older entries may need to be archived or removed."
-			)
-			.addText((text) =>
-				text
-					.setPlaceholder("1000")
-					.setValue(String(this.plugin.settings.maxEntriesPerFile))
-					.onChange(async (value) => {
-						const numValue = parseInt(value, 10);
-						if (!isNaN(numValue) && numValue > 0) {
-							this.plugin.settings.maxEntriesPerFile = numValue;
-							await this.plugin.saveSettings();
-						}
-					})
-			);
-
 		// Additional Information Section
 		containerEl.createEl("h3", { text: "About" });
 
 		const aboutDiv = containerEl.createDiv();
 		aboutDiv.createEl("p", {
-			text: "LogStream enables structured, reverse-chronological logging within your notes. Use the ```logs code blocks in your notes to create log widgets.",
+			text: "LogStream enables structured, chronological logging within your notes. Use the Create LogStream command to create one in your note.",
 		});
 
 		aboutDiv.createEl("p", {

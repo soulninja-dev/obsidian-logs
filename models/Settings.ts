@@ -17,13 +17,6 @@ export interface LogStreamSettings {
 	 * - 'asc': Oldest entries first (ascending)
 	 */
 	defaultSortOrder: 'asc' | 'desc';
-
-	/**
-	 * Maximum number of log entries allowed per file.
-	 * This prevents performance issues from files with excessive log entries.
-	 * When this limit is reached, older entries may need to be archived or removed.
-	 */
-	maxEntriesPerFile: number;
 }
 
 /**
@@ -32,6 +25,5 @@ export interface LogStreamSettings {
  */
 export const DEFAULT_SETTINGS: LogStreamSettings = {
 	dateFormat: 'ff',
-	defaultSortOrder: 'desc',
-	maxEntriesPerFile: 1000
+	defaultSortOrder: 'desc'
 };

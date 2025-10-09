@@ -3,7 +3,7 @@
 	"name": "Log Stream",
 	"version": "1.0.0",
 	"minAppVersion": "0.15.0",
-	"description": "a stream-style logger for obsidian — capture, search, and append notes like tweets, right inside your vault.",
+	"description": "a stream-style logger for obsidian",
 	"author": "soulninja-dev",
 	"authorUrl": "https://x.com/_soulninja",
 	"fundingUrl": "https://x.com/_soulninja",

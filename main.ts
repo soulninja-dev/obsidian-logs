@@ -34,7 +34,7 @@ export default class LogStreamPlugin extends Plugin {
 		// Add command to add log stream to current file
 		this.addCommand({
 			id: 'add-log-stream',
-			name: 'Add Log Stream to Current file',
+			name: 'Create a LogStream in the Current file',
 			callback: () => executeAddLogStream(this)
 		});
 
