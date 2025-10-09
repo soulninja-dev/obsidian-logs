@@ -1,14 +1,10 @@
-# LogStream
+LogStream lets you add and view quick log entries right inside your obsidian notes — no switching tabs or editing markdown manually.
 
-## Overview
+wherever you add a
+\```logs
+\```
+block, it turns into an interactive log interface like this ⬇️.
 
-LogStream is an Obsidian plugin enabling structured, reverse-chronological logging within notes. It renders custom UI wherever `logs` code blocks appear, featuring quick-add inputs, timestamps, and search/sort capabilities.
+btw, the log data is also stored inside the same file, but hidden within the code block. so this is extremely lightweight and doesnt create new files / create any mess.
 
-**Core Architecture:**
-- Dual rendering: Markdown post-processors (Reading View) + CodeMirror 6 extensions (Live Preview)
-- Simple file-based caching with mtime staleness detection
-- Atomic file operations using `Vault.process()` for data integrity
-- renders ```logs blocks on-demand
-
-## Demo
-
+<img width="832" height="491" alt="image" src="https://github.com/user-attachments/assets/06d89639-835e-4d90-8ffe-77072cd661b8" />
