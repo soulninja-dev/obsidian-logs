@@ -7,14 +7,7 @@
 export interface LogStreamSettings {
 	/**
 	 * Date format string used for displaying timestamps.
-	 * Uses date-fns format tokens.
-	 *
-	 * Common formats:
-	 * - 'PPpp': Oct 8, 2024, 2:30:00 PM
-	 * - 'yyyy-MM-dd HH:mm': 2024-10-08 14:30
-	 * - 'MM/dd/yyyy h:mm a': 10/08/2024 2:30 PM
-	 *
-	 * @see https://date-fns.org/docs/format
+	 * Use Luxon formatting style.
 	 */
 	dateFormat: string;
 
@@ -24,12 +17,6 @@ export interface LogStreamSettings {
 	 * - 'asc': Oldest entries first (ascending)
 	 */
 	defaultSortOrder: 'asc' | 'desc';
-
-	/**
-	 * Placeholder text shown in the quick-add input field.
-	 * This appears when the input is empty to guide users.
-	 */
-	quickAddPlaceholder: string;
 
 	/**
 	 * Maximum number of log entries allowed per file.
@@ -44,8 +31,7 @@ export interface LogStreamSettings {
  * These values are used when the plugin is first installed or settings are reset.
  */
 export const DEFAULT_SETTINGS: LogStreamSettings = {
-	dateFormat: 'PPpp',
+	dateFormat: 'ff',
 	defaultSortOrder: 'desc',
-	quickAddPlaceholder: 'Add log entry...',
 	maxEntriesPerFile: 1000
 };

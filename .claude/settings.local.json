@@ -18,7 +18,9 @@
       "Bash(test:*)",
       "Bash(tree:*)",
       "Bash(find:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(git -C \"/Users/soul/Documents/dev vault/.obsidian/plugins/obsidian-logs\" diff models/Settings.ts settings/SettingsTab.ts)",
+      "Bash(git diff:*)"
     ],
     "deny": [],
     "ask": []

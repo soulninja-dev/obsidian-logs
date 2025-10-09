@@ -35,14 +35,14 @@ export class LogStreamSettingsTab extends PluginSettingTab {
 		new Setting(containerEl)
 			.setName("Date format")
 			.setDesc(
-				"Format string for displaying timestamps. Uses date-fns format tokens. Common formats: 'PPpp' (Oct 8, 2024, 2:30:00 PM), 'yyyy-MM-dd HH:mm' (2024-10-08 14:30), 'MM/dd/yyyy h:mm a' (10/08/2024 2:30 PM)"
+				"Format string for displaying timestamps. Use Luxon formatting style."
 			)
 			.addText((text) =>
 				text
-					.setPlaceholder("PPpp")
+					.setPlaceholder("ff")
 					.setValue(this.plugin.settings.dateFormat)
 					.onChange(async (value) => {
-						this.plugin.settings.dateFormat = value || "PPpp";
+						this.plugin.settings.dateFormat = value || "ff";
 						await this.plugin.saveSettings();
 					})
 			);
@@ -60,23 +60,6 @@ export class LogStreamSettingsTab extends PluginSettingTab {
 					.setValue(this.plugin.settings.defaultSortOrder)
 					.onChange(async (value) => {
 						this.plugin.settings.defaultSortOrder = value as 'asc' | 'desc';
-						await this.plugin.saveSettings();
-					})
-			);
-
-		// Quick-Add Placeholder Setting
-		new Setting(containerEl)
-			.setName("Quick-add placeholder")
-			.setDesc(
-				"Placeholder text shown in the quick-add input field when it's empty"
-			)
-			.addText((text) =>
-				text
-					.setPlaceholder("Add log entry...")
-					.setValue(this.plugin.settings.quickAddPlaceholder)
-					.onChange(async (value) => {
-						this.plugin.settings.quickAddPlaceholder =
-							value || "Add log entry...";
 						await this.plugin.saveSettings();
 					})
 			);

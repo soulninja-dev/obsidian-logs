@@ -1,6 +1,7 @@
 import { MarkdownRenderChild, TFile } from 'obsidian';
 import { LogEntry, LogStreamSettings } from '../models';
 import { LogService } from '../data/LogService';
+import { DateTime } from 'luxon';
 
 /**
  * InlineLogWidget - Renders log stream UI within notes
@@ -172,7 +173,7 @@ export class InlineLogWidget extends MarkdownRenderChild {
 		const quickAddContainer = container.createDiv('logstream-quick-add');
 
 		const textarea = quickAddContainer.createEl('textarea', {
-			placeholder: this.settings.quickAddPlaceholder + ' (Cmd/Ctrl+Enter to submit)',
+			placeholder: 'Add a log entry... (Cmd/Ctrl+Enter to submit)',
 			cls: 'logstream-quick-input'
 		});
 
@@ -307,19 +308,8 @@ export class InlineLogWidget extends MarkdownRenderChild {
 	 * @returns Formatted timestamp string
 	 */
 	private formatTimestamp(iso: string): string {
-		const date = new Date(iso);
-
-		// Basic formatting using toLocaleString
-		// In a full implementation, you could use date-fns with settings.dateFormat
-		// For now, using a sensible default format
-		return date.toLocaleString('en-US', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
-			hour: '2-digit',
-			minute: '2-digit',
-			hour12: true
-		});
+		const dt = DateTime.fromISO(iso);
+		return dt.toFormat(this.settings.dateFormat);
 	}
 
 	/**

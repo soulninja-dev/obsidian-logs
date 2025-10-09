@@ -20,6 +20,7 @@ import {
 } from '@codemirror/view';
 import LogStreamPlugin from '../main';
 import { LogEntry } from '../models';
+import { DateTime } from 'luxon';
 
 /**
  * LogStreamWidget - CodeMirror 6 widget for rendering log streams in Live Preview
@@ -66,7 +67,7 @@ class LogStreamWidget extends WidgetType {
 		const quickAddContainer = header.createDiv('logstream-quick-add');
 		const input = quickAddContainer.createEl('input', {
 			type: 'text',
-			placeholder: this.plugin.settings.quickAddPlaceholder,
+			placeholder: 'Add a log entry...',
 			cls: 'logstream-quick-input'
 		});
 
@@ -251,18 +252,8 @@ class LogStreamWidget extends WidgetType {
 	 * @returns Formatted timestamp string
 	 */
 	private formatTimestamp(iso: string): string {
-		const date = new Date(iso);
-
-		// Basic formatting using toLocaleString
-		// In a full implementation, you could use date-fns with settings.dateFormat
-		return date.toLocaleString('en-US', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
-			hour: '2-digit',
-			minute: '2-digit',
-			hour12: true
-		});
+		const dt = DateTime.fromISO(iso);
+		return dt.toFormat(this.plugin.settings.dateFormat);
 	}
 }
 
